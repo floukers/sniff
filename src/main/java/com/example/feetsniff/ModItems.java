@@ -2,6 +2,7 @@ package com.example.feetsniff;
 
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ArmorItem;
 import net.minecraft.item.ArmorMaterials;
 import net.minecraft.item.FoodComponent;
@@ -33,7 +34,9 @@ public class ModItems {
             public ItemStack finishUsing(ItemStack stack, World world, LivingEntity user) {
                 if (!world.isClient) {
                     FeetSniffMod.BOOSTED_PLAYERS.put(user.getUuid(), true);
-                    user.sendMessage(Text.literal("§6Szansa na Naprawę wynosi teraz 50%!"), true);
+                    if (user instanceof PlayerEntity player) {
+                        player.sendMessage(Text.literal("§6Szansa na Naprawę wynosi teraz 50%!"), true);
+                    }
                 }
                 return super.finishUsing(stack, world, user);
             }
