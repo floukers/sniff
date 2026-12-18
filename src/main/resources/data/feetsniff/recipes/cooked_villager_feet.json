@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": { "item": "feetsniff:raw_villager_feet" },
+  "result": "feetsniff:cooked_villager_feet",
+  "experience": 0.35,
+  "cookingtime": 200
+}
