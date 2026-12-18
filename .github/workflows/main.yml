@@ -21,4 +21,4 @@ jobs:
       - uses: actions/upload-artifact@v5
         with:
           name: mod-jar
-          path: build/libs/*-1.20.1.jar
+          path: build/libs/*.jar
